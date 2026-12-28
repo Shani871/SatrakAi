@@ -1,0 +1,6 @@
+{
+  "name": "SatarkAI",
+  "description": "Elder-first scam call, screenshot, link, and UPI triage with Telugu and Hindi spoken verdicts, official callback numbers, and cybercrime.gov.in complaint drafts.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

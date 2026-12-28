@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  /* Semantic Verdict Tokens */
+  --color-success: #166534;
+  --color-on-success: #ffffff;
+  --color-success-container: #dcfce7;
+  --color-on-success-container: #14532d;
+  --color-warning: #92400e;
+  --color-on-warning: #ffffff;
+  --color-warning-container: #fef3c7;
+  --color-on-warning-container: #78350f;
+
+  /* SatarkAI Civic Trust Palette */
+  --color-civic-primary: #004343;
+  --color-civic-primary-hover: #0f5c5c;
+  --color-civic-secondary: #4b6362;
+  --color-civic-secondary-container: #cbe5e4;
+  --color-civic-on-secondary-container: #1f3c3c;
+  --color-civic-tertiary: #7c0600;
+  --color-civic-tertiary-container: #9f2011;
+  --color-civic-error-container: #ffdad6;
+  --color-civic-on-error-container: #93000a;
+
+  /* Warm Civic Paper Surfaces */
+  --color-civic-bg: #fbf9f6;
+  --color-civic-surface: #fbf9f6;
+  --color-civic-surface-lowest: #ffffff;
+  --color-civic-surface-low: #f5f3f0;
+  --color-civic-surface-mid: #efeeeb;
+  --color-civic-ink: #1b1c1a;
+  --color-civic-ink-muted: #3f4948;
+  --color-civic-outline: #6f7978;
+  --color-civic-border: #bfc8c8;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Lato", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Flat Civic Radii */
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-civic-bg);
+    color: var(--color-civic-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-civic-bg);
+    color: var(--color-civic-ink);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #004343;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

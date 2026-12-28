@@ -1,0 +1,455 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scam Analysis Result — SatarkAI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#004343',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F5C5C',
+        'light-on-primary-container': '#90D2D1',
+        'light-secondary': '#4B6362',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CBE5E4',
+        'light-on-secondary-container': '#4F6767',
+        'light-tertiary': '#7C0600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#9F2011',
+        'light-on-tertiary-container': '#FFB3A6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DBE4E4',
+        'light-on-surface-variant': '#3F4948',
+        'light-outline': '#6F7978',
+        'light-outline-variant': '#BFC8C8',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#90D2D1',
+        'dark-primary': '#90D2D1',
+        'dark-on-primary': '#003737',
+        'dark-primary-container': '#0F5C5C',
+        'dark-on-primary-container': '#90D2D1',
+        'dark-secondary': '#B2CBCB',
+        'dark-on-secondary': '#1D3434',
+        'dark-secondary-container': '#334B4B',
+        'dark-on-secondary-container': '#A1BAB9',
+        'dark-tertiary': '#FFB4A7',
+        'dark-on-tertiary': '#670400',
+        'dark-tertiary-container': '#9F2011',
+        'dark-on-tertiary-container': '#FFB3A6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#3F4948',
+        'dark-on-surface-variant': '#BFC8C8',
+        'dark-outline': '#899392',
+        'dark-outline-variant': '#3F4948',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#216868',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation (matches SatarkAIHome shell verbatim) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-5xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="../satarkai-home/SatarkAIHome.html" class="inline-flex items-center gap-gutter-sm text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield</span>
+            <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">SatarkAI</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden sm:flex items-center gap-gutter-lg">
+            <a href="../satarkai-home/SatarkAIHome.html#check" class="font-label text-label-md text-light-primary border-b-2 border-light-primary py-gutter-xs" data-design-text-token="label-md">Check</a>
+            <a href="../satarkai-home/SatarkAIHome.html#learn" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change py-gutter-xs" data-design-text-token="label-md">Learn</a>
+            <a href="../satarkai-home/SatarkAIHome.html#helplines" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change py-gutter-xs" data-design-text-token="label-md">Helplines</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Language Switcher -->
+          <div class="relative">
+            <!-- COMPONENT: button-icon -->
+            <button id="lang-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Switch language" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">language</span>
+            </button>
+            <div id="lang-menu" hidden class="absolute right-0 mt-gutter-xs w-36 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xs z-40">
+              <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-body text-body-sm bg-light-secondary-container text-light-on-secondary-container">
+                <span data-design-text-token="body-sm">English</span>
+              </button>
+              <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
+                <span data-design-text-token="body-sm">हिन्दी (Hindi)</span>
+              </button>
+              <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
+                <span data-design-text-token="body-sm">தமிழ் (Tamil)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 1930 Emergency Helpline Pill -->
+          <!-- COMPONENT: button-destructive -->
+          <a href="tel:1930" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="inline-flex items-center justify-center gap-gutter-xs bg-light-tertiary-container text-light-on-tertiary px-gutter-md py-gutter-sm rounded-full font-mono text-mono-md tabular-nums transition-colors duration-state-change ease-state-change hover:bg-light-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tertiary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+            <span data-design-text-token="mono-md">1930</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <div class="max-w-5xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Back Navigation Row -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <a href="../satarkai-home/SatarkAIHome.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back to Scam Checker</span>
+          </a>
+          <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Checked just now · Ref #STK-8492</span>
+        </div>
+
+        <!-- Primary Verdict Banner -->
+        <section aria-labelledby="verdict-heading" class="bg-light-error-container border border-light-tertiary rounded-md p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs bg-light-tertiary text-light-on-tertiary px-gutter-md py-gutter-xs rounded-full font-label text-label-md" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">warning</span>
+                <span>High Risk — Likely Scam</span>
+              </span>
+              <span class="font-label text-label-sm bg-light-surface-container-lowest text-light-on-error-container border border-light-tertiary px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">
+                Fake KYC Phishing
+              </span>
+            </div>
+
+            <h1 id="verdict-heading" class="font-headline text-headline-lg text-light-on-error-container text-balance" data-design-text-token="headline-lg">
+              Do not click this link or share any OTP.
+            </h1>
+            <p class="font-body text-body-md text-light-on-error-container text-pretty max-w-prose" data-design-text-token="body-md">
+              This message imitates State Bank of India to steal your net-banking login and debit card details through a fake KYC page.
+            </p>
+          </div>
+
+          <!-- Confidence Gauge -->
+          <div class="bg-light-surface-container-lowest border border-light-tertiary rounded-md p-gutter-md shrink-0 md:w-56 flex flex-col gap-gutter-xs">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Scam Confidence</span>
+              <span class="font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md">96%</span>
+            </div>
+            <div class="grid grid-cols-5 gap-gutter-xs" aria-hidden="true">
+              <div class="h-2 rounded-sm bg-light-tertiary"></div>
+              <div class="h-2 rounded-sm bg-light-tertiary"></div>
+              <div class="h-2 rounded-sm bg-light-tertiary"></div>
+              <div class="h-2 rounded-sm bg-light-tertiary"></div>
+              <div class="h-2 rounded-sm bg-light-tertiary"></div>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Matches 3 known fraud patterns</span>
+          </div>
+        </section>
+
+        <!-- Two-Column Breakdown: Message + Red Flags -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left Column: Analysed Message & Red Flags (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+            <!-- Submitted Message Card -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Message You Checked</h2>
+                <span class="font-label text-label-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">SMS / Text</span>
+              </header>
+
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md font-body text-body-md text-light-on-surface leading-relaxed">
+                Dear Customer, your SBI YONO account will be <mark class="bg-light-error-container text-light-on-error-container px-gutter-xs rounded-sm">blocked today at 6 PM</mark>. Update your PAN &amp; KYC immediately: <mark class="bg-light-error-container text-light-on-error-container px-gutter-xs rounded-sm font-mono text-mono-md">http://sbi-kyc-update-now.in</mark>
+              </div>
+
+              <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <button id="share-warning-btn" type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+                  <span id="share-warning-label" data-design-text-token="label-md">Copy Warning for Family</span>
+                </button>
+                <a href="../satarkai-home/SatarkAIHome.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">
+                  Check another message
+                </a>
+              </footer>
+            </article>
+
+            <!-- Why This Was Flagged -->
+            <section aria-labelledby="red-flags-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 id="red-flags-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Why This Was Flagged</h2>
+
+              <div class="divide-y divide-light-outline-variant">
+                <div class="py-gutter-md first:pt-0 flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-[20px] text-light-tertiary shrink-0 mt-0.5" aria-hidden="true">link_off</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Lookalike Website Link</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                      <span class="font-mono text-mono-md text-light-on-surface">sbi-kyc-update-now.in</span> is not an official SBI domain. Real SBI portals only use <span class="font-mono text-mono-md text-light-primary">sbi.co.in</span> or <span class="font-mono text-mono-md text-light-primary">onlinesbi.sbi</span>.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="py-gutter-md flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-[20px] text-light-tertiary shrink-0 mt-0.5" aria-hidden="true">schedule</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Artificial Panic &amp; Deadline</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                      Threatening that your account will be blocked &#34;today at 6 PM&#34; is a classic pressure tactic to make you click before checking.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="py-gutter-md last:pb-0 flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-[20px] text-light-tertiary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">No Bank Requests KYC via SMS Links</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                      RBI guidelines prohibit banks from asking for KYC updates through clickable SMS links. Always update KYC inside the official bank app or branch.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: What To Do Next (5 cols) -->
+          <aside aria-labelledby="next-steps-heading" class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 id="next-steps-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">What To Do Next</h2>
+
+              <ol class="flex flex-col gap-gutter-md">
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md tabular-nums inline-flex items-center justify-center shrink-0">1</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">If you have not clicked</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Delete the SMS and block the sender on your phone.</p>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md tabular-nums inline-flex items-center justify-center shrink-0">2</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">If you entered details or OTP</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Open your official SBI YONO app immediately to change your password and temporarily lock your card.</p>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="w-6 h-6 rounded-full bg-light-tertiary text-light-on-tertiary font-mono text-mono-md tabular-nums inline-flex items-center justify-center shrink-0">3</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">If money was deducted</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Call 1930 immediately. Reporting within the first hour helps freeze the scammer&#39;s bank account.</p>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <!-- COMPONENT: button-destructive -->
+                <a href="tel:1930" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-tertiary-container text-light-on-tertiary px-gutter-lg py-gutter-md rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tertiary">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+                  <span data-design-text-token="label-lg">Call 1930 Now</span>
+                </a>
+
+                <!-- COMPONENT: button-with-icon -->
+                <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">report</span>
+                  <span data-design-text-token="label-lg">Report on cybercrime.gov.in</span>
+                </a>
+
+                <a href="https://sancharsaathi.gov.in" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-xs border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-sm rounded font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+                  <span data-design-text-token="label-md">Block Sender on Chakshu</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer (matches SatarkAIHome shell verbatim) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface py-gutter-lg">
+      <div class="max-w-5xl mx-auto px-gutter-md md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield</span>
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">SatarkAI — Public Scam Verification</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <a href="https://t.me/YOUR_BOT_USERNAME" data-telegram-bot-link target="_blank" rel="noopener noreferrer" class="min-h-14 inline-flex items-center justify-center gap-gutter-xs bg-light-secondary-container border border-light-primary text-light-primary px-gutter-lg py-gutter-sm rounded font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-primary hover:text-light-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            <span data-design-text-token="label-md">Check on Telegram</span>
+          </a>
+          <nav aria-label="Footer links" class="flex items-center gap-gutter-md font-body text-body-sm text-light-on-surface-variant">
+            <a href="#privacy" class="hover:text-light-on-surface" data-design-text-token="body-sm">Privacy</a>
+            <span aria-hidden="true">·</span>
+            <a href="#terms" class="hover:text-light-on-surface" data-design-text-token="body-sm">Terms</a>
+            <span aria-hidden="true">·</span>
+            <a href="#about" class="hover:text-light-on-surface" data-design-text-token="body-sm">About</a>
+            <span aria-hidden="true">·</span>
+            <a href="../satarkai-home/SatarkAIHome.html#helplines" class="hover:text-light-on-surface" data-design-text-token="body-sm">Help</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Configure your SatarkAI Telegram bot username here (no bot tokens or secrets)
+      const SATARK_CONFIG = {
+        telegramBotUsername: window.SATARK_TELEGRAM_BOT || 'YOUR_BOT_USERNAME'
+      };
+      document.querySelectorAll('[data-telegram-bot-link]').forEach((link) => {
+        link.setAttribute('href', 'https://t.me/' + encodeURIComponent(SATARK_CONFIG.telegramBotUsername));
+      });
+
+      const langToggle = document.getElementById('lang-toggle');
+      const langMenu = document.getElementById('lang-menu');
+      langToggle.addEventListener('click', () => {
+        const isHidden = langMenu.hasAttribute('hidden');
+        if (isHidden) {
+          langMenu.removeAttribute('hidden');
+          langToggle.setAttribute('aria-expanded', 'true');
+        } else {
+          langMenu.setAttribute('hidden', '');
+          langToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      const shareBtn = document.getElementById('share-warning-btn');
+      const shareLabel = document.getElementById('share-warning-label');
+      shareBtn.addEventListener('click', () => {
+        const warningText = 'SatarkAI Scam Alert: Do not click "http://sbi-kyc-update-now.in". It is a fake KYC phishing link. Official banks never ask for KYC via SMS links. Call 1930 if money was sent.';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(warningText).catch(() => {});
+        }
+        shareLabel.textContent = 'Warning Copied!';
+        setTimeout(() => {
+          shareLabel.textContent = 'Copy Warning for Family';
+        }, 2000);
+      });
+    })();
+  </script>
+
+
+</body></html>
